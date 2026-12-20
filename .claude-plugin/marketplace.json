@@ -1,0 +1,14 @@
+{
+  "name": "ket",
+  "owner": {
+    "name": "Zelong Wang"
+  },
+  "description": "ket for Claude Code: the MCP server, the ket skill and the session board hooks",
+  "plugins": [
+    {
+      "name": "ket",
+      "source": "./",
+      "description": "The team's docs, tasks, plans and decisions over MCP, the ket skill, and this session on your session board"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:ket:ket",
+            "tool": "ket_session",
+            "input": { "session": "${session_id}", "event": "${hook_event_name}", "cwd": "${cwd}", "title": "${session_title}" },
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:ket:ket",
+            "tool": "ket_session",
+            "input": { "session": "${session_id}", "event": "${hook_event_name}", "message": "${last_assistant_message}" },
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:ket:ket",
+            "tool": "ket_session",
+            "input": { "session": "${session_id}", "event": "${hook_event_name}", "kind": "${notification_type}", "message": "${message}" },
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*__ket_(edit|create)$",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:ket:ket",
+            "tool": "ket_session",
+            "input": { "session": "${session_id}", "event": "${hook_event_name}", "tool": "${tool_name}" },
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:ket:ket",
+            "tool": "ket_session",
+            "input": { "session": "${session_id}", "event": "${hook_event_name}", "reason": "${reason}" },
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
