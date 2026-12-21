@@ -1,0 +1,99 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ket",
+            "tool": "ket_session",
+            "input": {
+              "session": "${session_id}",
+              "event": "${hook_event_name}",
+              "cwd": "${cwd}",
+              "prompt": "${prompt}"
+            },
+            "timeout": 5,
+            "statusMessage": "Updating session board"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^request_user_input$",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ket",
+            "tool": "ket_session",
+            "input": {
+              "session": "${session_id}",
+              "event": "${hook_event_name}",
+              "tool": "${tool_name}",
+              "questions": "${tool_input.questions}"
+            },
+            "timeout": 5,
+            "statusMessage": "Updating session board"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^request_user_input$|^mcp__.*__ket_(edit|create)$",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ket",
+            "tool": "ket_session",
+            "input": {
+              "session": "${session_id}",
+              "event": "${hook_event_name}",
+              "tool": "${tool_name}"
+            },
+            "timeout": 5,
+            "statusMessage": "Updating session board"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ket",
+            "tool": "ket_session",
+            "input": {
+              "session": "${session_id}",
+              "event": "${hook_event_name}",
+              "tool": "${tool_name}",
+              "message": "${tool_input.description}"
+            },
+            "timeout": 5,
+            "statusMessage": "Updating session board"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "ket",
+            "tool": "ket_session",
+            "input": {
+              "session": "${session_id}",
+              "event": "${hook_event_name}",
+              "message": "${last_assistant_message}"
+            },
+            "timeout": 5,
+            "statusMessage": "Updating session board"
+          }
+        ]
+      }
+    ]
+  }
+}

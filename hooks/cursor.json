@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "sed -n 's/.*\"session_id\"[[:space:]]*:[[:space:]]*\"\\([^\"]*\\)\".*/{\"additional_context\":\"ket session id: \\1\"}/p' | head -n 1",
+        "timeout": 5
+      }
+    ]
+  }
+}

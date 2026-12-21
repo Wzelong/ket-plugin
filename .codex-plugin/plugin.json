@@ -1,0 +1,23 @@
+{
+  "name": "ket",
+  "version": "1.3.0",
+  "description": "The team's docs, tasks, plans and decisions over MCP, the ket skill, and this session on your session board",
+  "author": {
+    "name": "Zelong Wang"
+  },
+  "homepage": "https://ket.vyzo.one",
+  "repository": "https://github.com/Wzelong/ket-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": {
+    "ket": {
+      "type": "http",
+      "url": "https://ket.vyzo.one/mcp"
+    }
+  },
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "ket",
+    "shortDescription": "Your team's dev tracker and session board"
+  }
+}

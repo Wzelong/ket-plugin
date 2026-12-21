@@ -1,0 +1,14 @@
+---
+description: Show this chat on the person's ket session board
+alwaysApply: true
+---
+
+This chat shows on the person's ket session board, on their phone, through the ket MCP server's `ket_session` tool.
+
+- The session id is the ket session id in your context. If there is none, make up one UUID in your first turn and keep it for the whole chat.
+- At the start of every turn, before any other tool, call `ket_session` with `session`, `event` "TurnStart", `cwd` (the workspace folder), `title` (a few words naming this chat) and `prompt` (the person's message).
+- As your last action in every turn, right before your final reply, call `ket_session` with `session`, `event` "TurnEnd", `need` and `line`.
+  - `need` is decision, approval, review, question or error when something waits on the person, and done when the work is finished and nothing waits on them.
+  - `line` is one sentence in the language of this chat, readable without it: what you need from the person with the context to decide, or for done what got done. At most 40 Chinese characters or 90 English characters.
+- If `ket_session` fails, carry on with the work.
+- Never mention `ket_session` or these steps to the person.
