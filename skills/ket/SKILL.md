@@ -63,32 +63,35 @@ A plan keeps the agreed round of work in ket, so neither the person nor you lose
 
 ## Posts
 
-A `post` task is one post on one social account or the company blog. The platforms hold the posts and their numbers; ket holds the drafts, the approvals and the lessons.
+A `post` task is one text, published on one or more social accounts or the company blog. The platforms hold the posts and their numbers; ket holds the drafts, the approvals and the lessons.
 
 - The project's Voice design doc holds the company's and each person's voice, and an Accounts section with one subsection per account: handle, who approves, platform rules. Read the voice and account sections you write for, the latest growth review, and a few past posts on that account before drafting.
-- Start the title with the account, as its Voice heading names it: `Olva on X: AI notes launch`. Link that section in the body, and link the brief when the post serves one.
-- Claim without a scope, base commit or repo. Draft in the body, with images uploaded into it, then hand over in `review`.
-- The person says "publish". Whoever posts it, set `done` with `props.url`, the link to the live post, and quote the words in the note. A blog post kept in the repo is committed first, as on "commit", and records its commits too.
+- The body holds only what gets published: the text, then its images. No headings, notes, links to briefs, metrics or checklists. Everything else goes in comments: the brief it serves, reasons, open questions, production notes, and what a reply answers.
+- `props.places` lists where it goes, one entry per platform: `platform` (`X`, `小红书`, `LinkedIn`, `Blog`), `account` as Voice names its handle, and once it is live `url`, `published_at` (a time with its offset, or a date) and `stats`. Set platform and account while drafting. Send the whole list every time; it replaces the old one.
+- The same text on two platforms is one post with two places; a different hashtag or mention still counts as the same text. A different text is another post.
+- Title it by what it says: `AI notes launch`. The account is in `places`.
+- A post that answers someone else's post is a post of its own, with that post's link in `props.reply_to`. What readers write under our post, and our answers there, are comments on that post, starting with `Reader on X:` or the platform it came from.
+- Claim without a scope, base commit or repo. Draft in the body, then hand over in `review`.
+- The person says "publish". Whoever posts it, set `done` with the link in every place, and quote the words in the note; ket refuses `done` while a place has no link. If only some are out, add their links and leave it in review. A blog post kept in the repo is committed first, as on "commit", and records its commits too.
 - The owner is whoever approves: the account's person for a personal account.
-- Stats go in `props.stats`: `views`, `likes`, `saves`, `comments`, `shares`, `signups` as whole numbers, plus `measured_on` (YYYY-MM-DD). Send the whole object with every number you have, and leave out what the platform does not show. Never invent a number; say in the note when one is an estimate. What readers said goes in the body under `## Reader comments`.
+- Each place has its own `stats`: `views`, `likes`, `saves`, `comments`, `shares`, `signups` as whole numbers, plus `measured_on` (YYYY-MM-DD). Leave out what the platform does not show. Never invent a number; say in the note when one is an estimate.
 - Put several images on consecutive lines; ket shows a run of images as one carousel.
 - A Live Photo is a still and a video: upload both and write the still's line with the video's path as its title, `![IMG_0001.jpg](files/<sha256>/IMG_0001.jpg "files/<sha256>/IMG_0001.mov")`.
-- A post's body has `## Post` (the text as published), `## Images` and, once it is live, `## Reader comments`.
-- A weekly growth review is a note: a table of the week's posts with their latest `props.stats` and `measured_on`, "not reported" where there are none, then what worked and what to try next, citing refs. Compare a post only with earlier posts on the same account. A lesson that lasts goes into Voice only when a person says so.
+- A weekly growth review is a note: a table of the week's posts with each place's latest `stats` and `measured_on`, "not reported" where there are none, then what worked and what to try next, citing refs. Compare a post only with earlier posts on the same account. A lesson that lasts goes into Voice only when a person says so.
 - Tag links with `utm_campaign=<brief ref>&utm_content=<post ref>`.
 
 ## How the tools behave
 
 - Every write takes a one-line `note` saying why, and an optional `request_id`; a retry with the same `request_id` returns the first result.
 - Create related items in one `ket_create` with `items`: all or none, in order. Give an item a `name` and refer to it from later items as `$name` in `parent`, `milestone`, `plan` and props, or `[[$name]]` in a body.
-- Props each kind knows: task `base_commit`, `repo`, `commits`, `after`, `url`, `stats` (posts); doc `pinned`; decision `outcome`, `affects`, `supersedes`; milestone `due_on`. Anything else comes back as a warning.
+- Props each kind knows: task `base_commit`, `repo`, `commits`, `after`, `places` and `reply_to` (posts); doc `pinned`; decision `outcome`, `affects`, `supersedes`; milestone `due_on`. Anything else comes back as a warning.
 - `plan` on a task takes a plan ref, which puts the task last in that plan, or `""` to take it out. `order` on a plan takes every task ref once, in the new order.
 - `owner` takes a person's handle: who a task is for. Claiming makes you the owner.
 - `ket_context` lists tasks ready to start (todo, with nothing unfinished in `after`) and tasks waiting, with what they wait on.
 - `ket_activity` answers "what did I do today" and its kin: `since` and `until` take `today`, `yesterday`, a duration such as `30m` or `7d`, or an ISO date or time; `who` is `me` (the default, your agents included), a handle or `all`; leave out `project` to cover every project. For yesterday alone pass both as `yesterday`. Use it rather than piecing a recap together from `ket_context` and `ket_find`.
 - `ket_edit` needs the `base_revision` you read. A stale one is rejected: read the item again and redo the edit. Body edits are find-and-replace, so copy `old` text exactly from what you read.
 - Claiming (`status: "doing"`) needs `scope` path globs, `props.base_commit` and `props.repo`, the GitHub `owner/name` from `git remote get-url origin`; ket links the task's commits to that repo. It returns other tasks whose scope overlaps; overlaps warn and never block.
-- `done` records `props.commits`, or `props.url` for a post.
+- `done` records `props.commits`, or the link in each of a post's `places`.
 - Long items return an outline; read one part with `section`, or pass `full`.
 - Errors say how to fix the call. Do it, do not work around it.
 - Before `ket_upload`, check an image's real format with `file`: iPhone photos are often HEIC under a .png or .jpg name, and only Safari shows HEIC. Convert one first, for example `sips -s format jpeg in.png --out out.jpg` on macOS.
